@@ -65,28 +65,34 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc
 
 Keep an official build current through the release manifest:
 
+On Linux, standalone CLI 0.23.0 and 0.23.1 installations should first rerun
+the official installer with the existing `--install-dir`; their updater can
+remove executable permission. Use the update command below for other versions.
+
 ```bash
 dccmcp update check
 dccmcp update
 ```
 
-`update` checks, downloads and stages the latest CLI for a later eligible
-operational launch. Version, help and read-only checks leave it pending. It
-does not update a running `dcc-mcp-server`; update that server in its own environment.
+`update` checks, downloads and stages the latest CLI. A later ordinary command
+such as `dccmcp list` applies it unless `--no-update-maintenance` is set. Help,
+version, `update inspect`, and `update discover` leave it pending. It does not
+update a running `dcc-mcp-server`; update that server in its own environment.
 
 ```bash
 dccmcp dcc-types
 dccmcp list
 dccmcp search --query "<task>" --dcc-type <host>
 # Follow the returned next_step before calling the selected tool.
-dccmcp call <tool-slug> --json '{"key":"value"}'
+dccmcp call <tool-slug> --require-gateway --agent-session-id <task-id> --json '{"key":"value"}'
 ```
 
 If the package skill is not active, call
 `dccmcp load-skill <skill-name> --dcc-type <host>`. After the task,
 query `dccmcp stats --range 24h --session-id <task-id>` and pass only
 bounded evidence to the `review_skill_improvement` prompt from
-`dcc-mcp-skills-creator`.
+`dcc-mcp-skills-creator`. Check `stats_coverage`; a zero count is not proof
+that no calls ran.
 
 ## Game releases
 
