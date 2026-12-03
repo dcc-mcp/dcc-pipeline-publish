@@ -23,6 +23,13 @@ Create the manifest after DCC export and before external registration. Validate
 it before calling OpenUSD, render-farm, or ShotGrid tools. Follow the detailed
 orchestration recipe in `references/WORKFLOW.md`.
 
+`create_publish_manifest` writes to `output_path` and overwrites an existing
+file, including an input file selected as the output. Choose a new path distinct
+from all input files and back up existing data. The current
+`destructive_hint: false` annotation does not reflect this behavior. Recorded
+hashes can reveal later file changes but do not make files or the manifest
+immutable.
+
 ## Outcome recipes
 
 `RECIPES.yaml` registers one outcome-level recipe with the core recipe runtime,

@@ -1,6 +1,6 @@
 tools:
   - name: create_publish_manifest
-    description: Hash exported files and write an immutable publish handoff manifest.
+    description: Hash exported files and write a publish handoff manifest; the output path can overwrite an existing file.
     source_file: scripts/create_publish_manifest.py
     execution: sync
     affinity: any

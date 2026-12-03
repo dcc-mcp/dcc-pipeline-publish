@@ -22,9 +22,15 @@ The repository currently owns six engine-neutral contracts:
 
 ## Why a manifest
 
-The skill does not reimplement ShotGrid, OpenUSD, or Deadline. It records the
-immutable files, hashes, entity identity, version, and optional farm job in one
-JSON handoff that existing adapters can consume.
+The skill does not reimplement ShotGrid, OpenUSD, or Deadline. It records file
+paths and hashes, entity identity, version, and an optional farm job in one JSON
+handoff that existing adapters can consume. Hashes allow later validation to
+detect changes; the manifest does not make the files or itself immutable.
+
+`create_publish_manifest` overwrites an existing `output_path`, even if it is
+one of the input files. Choose a new output path distinct from every input and
+back up existing data. Its current `destructive_hint: false` annotation does not
+reflect this behavior.
 
 ```mermaid
 flowchart LR

@@ -16,7 +16,8 @@ python examples/scene_qa/materialize_plan.py --inputs examples/scene_qa/inputs.e
 Resolves `tool_routing` for `--adapter`, applies `inputs_schema` defaults,
 substitutes every `${x}` placeholder, and prints the dispatch plan together with
 the `undo_steps` and the `output_contract` the receipt will be validated against.
-No host is required; it runs in CI.
+No host is required. CI tests the recipe contract but does not execute this
+materialization command.
 
 ## What a real run must produce
 
