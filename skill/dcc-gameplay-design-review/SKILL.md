@@ -23,6 +23,13 @@ events, impact profiles and safe hitstop recovery, read
 assumptions separately from user decisions and measured findings. Infer
 reversible defaults; ask only when a missing answer changes scope or authority.
 
+For a Godot-first prototype handoff, read [the prototype workflow](references/godot-prototype-workflow.md),
+[the Godot mapping](references/godot-game-feel-mapping.md), and [the lock contract](references/template-and-asset-locks.md).
+The mapping references the four-switch contract; it must not copy or redefine
+its parameters. The workflow keeps a primitive starter when an optional asset
+source or network request fails, and records static, fixture, native, and
+manual-input evidence separately.
+
 Deliver a concise brief with the experience goal, playable loop, a bounded
 change, numeric assumptions, asset locks, and the cheapest meaningful test.
 Include the build/version, evidence locations, unresolved risks, and a next
