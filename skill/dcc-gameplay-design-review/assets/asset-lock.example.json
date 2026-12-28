@@ -3,7 +3,14 @@
   "example_only": true,
   "asset_id": "synthetic-watchtower",
   "version": "fixture-1",
-  "files": [{"path": "watchtower.glb", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"}],
+  "files": [
+    {
+      "path": "watchtower.glb",
+      "sha256": "7f8ac65089a9aae75156a27e42ca31ff1e3ccc542e66499030546053a2c7653d",
+      "classification": "asset",
+      "executable_review": {"status": "not_required", "evidence_ref": null}
+    }
+  ],
   "copyright_license": {"license": "CC0-1.0", "evidence_url": "https://creativecommons.org/publicdomain/zero/1.0/"},
   "redistribution": {"status": "allowed", "evidence_url": "https://example.invalid/fixture-redistribution"},
   "website_api_terms": {"status": "not_applicable", "terms_url": null},

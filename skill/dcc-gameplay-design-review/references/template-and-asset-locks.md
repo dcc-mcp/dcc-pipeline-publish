@@ -8,7 +8,8 @@ examples and validation fixtures; they do not replace the existing
 ## Template lock
 
 `template-lock.schema.json` binds a template ID and version to every archived
-member's relative path, SHA-256, and classification. Archive paths must be
+member's relative path, SHA-256, classification, and separate
+`executable_review` record (`status` and `evidence_ref`). Archive paths must be
 relative, use `/`, and contain no empty, `.` or `..` segment. A path escaping
 the archive root is rejected. Classify code and data separately:
 
@@ -25,12 +26,15 @@ license, or incompatible template version fails closed.
 
 ## Asset lock
 
-`asset-lock.schema.json` records each asset file hash and keeps three decisions
-separate: copyright/license permission, redistribution permission, and
-website/API terms. A license is not a redistribution grant, and website/API
-terms are not either. Unknown or missing values remain unresolved and cannot
-be represented as verified production provenance. Modified derivatives and
-their source locks remain distinct.
+`asset-lock.schema.json` records each asset file's hash, classification, and
+separate `executable_review` record (`status` and `evidence_ref`), and keeps
+three rights decisions separate: copyright/license permission, redistribution
+permission, and website/API terms. A license is not a redistribution grant,
+website/API terms are not either, and licensing is not executable-safety
+evidence. Unreviewed fixtures remain representable with `not_reviewed` without
+being treated as approved replacements. Unknown or missing values remain
+unresolved and cannot be represented as verified production provenance. Modified
+derivatives and their source locks remain distinct.
 
 Both examples are synthetic and private. Their hashes identify fixture bytes;
 they do not grant rights or prove an import. Keep paths package-relative in

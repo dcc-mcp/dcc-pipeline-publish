@@ -6,8 +6,8 @@
   "godot": {"min_version": "4.2", "max_version": "4.3"},
   "license": {"spdx": "CC0-1.0", "redistribution": "allowed", "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"},
   "members": [
-    {"path": "project.godot", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "classification": "data"},
-    {"path": "scenes/starter.tscn", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "classification": "data"},
-    {"path": "scripts/starter.gd", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "classification": "script"}
+    {"path": "project.godot", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "classification": "data", "executable_review": {"status": "not_required", "evidence_ref": null}},
+    {"path": "scenes/starter.tscn", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "classification": "data", "executable_review": {"status": "not_required", "evidence_ref": null}},
+    {"path": "scripts/starter.gd", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "classification": "script", "executable_review": {"status": "not_reviewed", "evidence_ref": null}}
   ]
 }

@@ -42,7 +42,7 @@ class PrototypeWorkflowTests(unittest.TestCase):
             del broken[field]
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validate("template-lock.schema.json", broken)
-        for path in ("../escape.gd", "/absolute.gd", "C:\\outside.gd", "scenes/../escape.gd"):
+        for path in ("../escape.gd", "/absolute.gd", "C:\\outside.gd", "scenes/../escape.gd", "scenes//starter.tscn", "scenes/"):
             broken = copy.deepcopy(template)
             broken["members"][0]["path"] = path
             with self.subTest(path=path), self.assertRaises(ValidationError):
@@ -83,18 +83,53 @@ class PrototypeWorkflowTests(unittest.TestCase):
             del broken[field]
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validate("asset-lock.schema.json", broken)
+        for path in ("../escape.glb", "/absolute.glb", "C:\\outside.glb", "scenes//watchtower.glb", "scenes/"):
+            broken = copy.deepcopy(asset)
+            broken["files"][0]["path"] = path
+            with self.subTest(path=path), self.assertRaises(ValidationError):
+                validate("asset-lock.schema.json", broken)
+
+    def test_locks_track_executable_review_separately_from_licensing(self):
+        template = read_json("template-lock.example.json")
+        asset = read_json("asset-lock.example.json")
+        self.assertEqual(template["members"][2]["executable_review"]["status"], "not_reviewed")
+        self.assertEqual(asset["files"][0]["classification"], "asset")
+        self.assertEqual(asset["files"][0]["executable_review"]["status"], "not_required")
+        for schema_name, example, key in (
+            ("template-lock.schema.json", template, "members"),
+            ("asset-lock.schema.json", asset, "files"),
+        ):
+            missing = copy.deepcopy(example)
+            del missing[key][0]["executable_review"]
+            with self.subTest(schema=schema_name, case="missing_review"), self.assertRaises(ValidationError):
+                validate(schema_name, missing)
+            unreviewed = copy.deepcopy(example)
+            unreviewed[key][0]["classification"] = "script"
+            unreviewed[key][0]["executable_review"] = {"status": "not_reviewed", "evidence_ref": None}
+            validate(schema_name, unreviewed)
+            self.assertNotEqual(unreviewed[key][0]["executable_review"]["status"], "approved")
 
     def test_asset_changed_hash_is_detected_against_fixture_bytes(self):
         asset = read_json("asset-lock.example.json")
         fixture_bytes = b"synthetic watchtower fixture"
         locked_hash = asset["files"][0]["sha256"]
-        self.assertNotEqual(hashlib.sha256(fixture_bytes).hexdigest(), locked_hash)
+        self.assertEqual(hashlib.sha256(fixture_bytes).hexdigest(), locked_hash)
         changed_hash = hashlib.sha256(fixture_bytes + b" changed").hexdigest()
         self.assertNotEqual(locked_hash, changed_hash)
 
     def test_workflow_preserves_primitive_fallback_and_evidence_boundaries(self):
         workflow = (SKILL / "references/godot-prototype-workflow.md").read_text()
-        for phrase in ("Staged brief", "Primitive starter", "Optional asset replacement", "Acceptance", "Release handoff", "never silently substitute"):
+        for phrase in (
+            "Staged brief",
+            "Primitive starter",
+            "Optional asset replacement",
+            "Acceptance",
+            "Release handoff",
+            "never silently substitute",
+            "executable-content review",
+            "engine adapter owns archive extraction bounds",
+            "no owner defines a limit",
+        ):
             self.assertIn(phrase, workflow)
         for evidence in ("static", "fixture", "native", "manual-input"):
             self.assertIn("`%s`" % evidence, workflow)

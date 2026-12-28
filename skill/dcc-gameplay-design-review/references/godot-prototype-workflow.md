@@ -18,9 +18,16 @@ does not install Godot, download assets, publish, or claim a native playtest.
 3. **Optional asset replacement**: inspect an explicitly supplied asset source
    and its lock record. A replacement is allowed only after license,
    redistribution, website/API terms, hash, and import checks are recorded.
-   If the source is unavailable, denied, or fails validation, retain the
-   primitive starter and record the failure; never silently substitute another
-   source.
+   Executable members (`script`, `tool_script`, `autoload`, `extension`) require
+   a separate executable-content review record independent of CC0/MIT licensing
+   or other checks; if that review is missing or fails, retain the primitive
+   starter. The engine adapter owns archive extraction bounds (maximum expanded
+   size and member count). Stop before import when expanded size or member
+   count exceeds that owner's limit, when no owner defines a limit, or when any
+   member path is unsafe (absolute, drive-letter, backslash, empty segment, `.`,
+   or `..`). If the source is unavailable, denied, or fails any gate, retain
+   the primitive starter and record the failure; never silently substitute
+   another source.
 4. **Acceptance**: hand the exact Windows build and structured log to
    `game-runtime-acceptance`. Record evidence as static, fixture, native, or
    manual-input. Static and fixture results validate declarations and data;
