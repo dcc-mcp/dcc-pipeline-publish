@@ -42,7 +42,19 @@ class PrototypeWorkflowTests(unittest.TestCase):
             del broken[field]
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validate("template-lock.schema.json", broken)
-        for path in ("../escape.gd", "/absolute.gd", "C:\\outside.gd", "scenes/../escape.gd", "scenes//starter.tscn", "scenes/"):
+        for path in (
+            "../escape.gd",
+            "/absolute.gd",
+            "C:\\outside.gd",
+            "scenes/../escape.gd",
+            "scenes//starter.tscn",
+            "scenes/",
+            "a\n/../escape.gd",
+            "a\n\\evil.gd",
+            "a\n//b.gd",
+            "a\nb/",
+            "a\r/../escape.gd",
+        ):
             broken = copy.deepcopy(template)
             broken["members"][0]["path"] = path
             with self.subTest(path=path), self.assertRaises(ValidationError):
@@ -83,7 +95,18 @@ class PrototypeWorkflowTests(unittest.TestCase):
             del broken[field]
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 validate("asset-lock.schema.json", broken)
-        for path in ("../escape.glb", "/absolute.glb", "C:\\outside.glb", "scenes//watchtower.glb", "scenes/"):
+        for path in (
+            "../escape.glb",
+            "/absolute.glb",
+            "C:\\outside.glb",
+            "scenes//watchtower.glb",
+            "scenes/",
+            "a\n/../escape.glb",
+            "a\n\\evil.glb",
+            "a\n//b.glb",
+            "a\nb/",
+            "a\r/../escape.glb",
+        ):
             broken = copy.deepcopy(asset)
             broken["files"][0]["path"] = path
             with self.subTest(path=path), self.assertRaises(ValidationError):

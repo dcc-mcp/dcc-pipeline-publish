@@ -36,6 +36,8 @@ being treated as approved replacements. Unknown or missing values remain
 unresolved and cannot be represented as verified production provenance. Modified
 derivatives and their source locks remain distinct.
 
-Both examples are synthetic and private. Their hashes identify fixture bytes;
-they do not grant rights or prove an import. Keep paths package-relative in
-handoffs and keep private source locations out of public manifests.
+Both examples are synthetic and private. `asset-lock.example.json` hashes its
+synthetic fixture bytes, whereas `template-lock.example.json` uses placeholder
+digests (`a*64`, `b*64`, `c*64`); neither grants rights or proves an import.
+Keep paths package-relative in handoffs and keep private source locations out
+of public manifests.
